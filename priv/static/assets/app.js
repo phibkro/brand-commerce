@@ -40,6 +40,10 @@ const Hooks = {
 let liveSocket = new LiveView.LiveSocket("/live", Phoenix.Socket, {hooks: Hooks, dom: {
   onBeforeElUpdated(from, to) {
     if (from.id === "image-focus" && from.open) to.setAttribute("open", "");
+    // Native disclosure state belongs to the browser, not the LiveView render.
+    if (from.tagName === "DETAILS" && to.tagName === "DETAILS" && from.closest(".detail")) {
+      to.toggleAttribute("open", from.open);
+    }
   }
 }, params: {_csrf_token: csrfToken}});
 liveSocket.connect();
