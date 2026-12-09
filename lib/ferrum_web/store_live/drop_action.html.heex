@@ -1,0 +1,21 @@
+<div class="drop-action" data-phase={@phase}>
+  <p :if={@phase != "teaser"} class="eyebrow drop-status"><span class="status-dot"></span> <%= drop_label(@phase) %> / FORM <%= @collection.id %></p>
+  <%= if @phase == "live" do %>
+    <%= if @context == "collection" do %>
+      <button class="primary" phx-click="tab" phx-value-tab="Products">SHOP COLLECTION</button>
+    <% else %>
+      <.link class="primary" patch={"/collections/#{@collection.id}"}>EXPLORE COLLECTION</.link>
+    <% end %>
+  <% else %>
+    <form phx-submit="join" class="drop-form">
+      <input type="hidden" name="collection_id" value={@collection.id}/>
+      <label class="sr-only" for={"drop-email-#{@context}"}>Email address for collection <%= @collection.id %> updates</label>
+      <div class="drop-input-row">
+        <input id={"drop-email-#{@context}"} name="email" type="email" autocomplete="email" placeholder="YOUR EMAIL ADDRESS" required/>
+        <button type="submit" class="primary"><%= waitlist_cta(@phase) %></button>
+      </div>
+      <small><%= if @phase == "archive", do: "Register for future updates and archival announcements.", else: "Release announcements and collection updates." %> Demo only.</small>
+    </form>
+  <% end %>
+  <p :if={@message} class="drop-feedback" role="status"><%= @message %></p>
+</div>

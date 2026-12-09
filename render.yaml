@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ferrum-demo
+    runtime: elixir
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: _build/prod/rel/ferrum/bin/ferrum start
+    healthCheckPath: /
+    envVars:
+      - key: MIX_ENV
+        value: prod
+      - key: SECRET_KEY_BASE
+        generateValue: true

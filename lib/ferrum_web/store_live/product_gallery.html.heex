@@ -1,0 +1,11 @@
+<div class={if @focus, do: "gallery focus-gallery", else: "gallery"}>
+  <div class="thumbnails"><button :for={{img, i} <- Enum.with_index(@gallery)} aria-label={"View image #{i+1}"} aria-pressed={i == @image_index} class={if i == @image_index, do: "selected", else: ""} phx-click="image" phx-value-index={i}><img src={"/images/#{img}.webp"} alt=""/></button></div>
+  <div class="gallery-main">
+    <%= if @focus do %>
+      <img class="focus-photo" src={"/images/#{Enum.at(@gallery,@image_index)}.webp"} alt={"#{@selected.kind} — #{@color}, image #{@image_index+1}"}/>
+    <% else %>
+      <button id="open-image-focus" class="gallery-expand" phx-click="open_image_focus" aria-label="Inspect full-size product image" aria-haspopup="dialog"><img src={"/images/#{Enum.at(@gallery,@image_index)}.webp"} alt={"#{@selected.kind} — #{@color}, image #{@image_index+1}"}/><span class="expand-label">INSPECT <span aria-hidden="true">⛶</span></span></button>
+    <% end %>
+    <div class="gallery-nav"><button phx-click="image_step" phx-value-direction="prev" aria-label="Previous image">←</button><span aria-live="polite"><%= @image_index+1 %> / <%= length(@gallery) %></span><button phx-click="image_step" phx-value-direction="next" aria-label="Next image">→</button></div>
+  </div>
+</div>
